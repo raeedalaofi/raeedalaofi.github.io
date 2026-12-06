@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account &amp; Data Deletion — Fruits Merge: Farm Tycoon</title>
+  <style>
+    :root {
+      --bg: #1e1208;
+      --card: #2f1b0d;
+      --subcard: #3d2412;
+      --border: #d9a838;
+      --text: #fff9ec;
+      --muted: #ead8b8;
+      --accent: #3fa34d;
+      --danger: #cf3d28;
+      --gold: #ffd966;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      color: var(--gold);
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: var(--gold);
+    }
+    p, li {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .meta {
+      font-size: 0.88rem;
+      color: #d6be96;
+      margin-bottom: 0;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(217, 168, 56, 0.55);
+      background: var(--subcard);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .row { grid-template-columns: 1fr; }
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      text-decoration: none;
+    }
+    .btn-danger { background: var(--danger); }
+    .btn-primary { background: var(--accent); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .status {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--subcard);
+      border: 1px solid rgba(217, 168, 56, 0.35);
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+      display: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(217, 168, 56, 0.25);
+      color: var(--muted);
+    }
+    th { color: var(--gold); }
+    code {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>Account &amp; Data Deletion</h1>
+      <p class="meta">
+        <strong>App:</strong> Fruits Merge: Farm Tycoon (<code>com.RaeedAlaofi.Fruitsmergetycoon</code>)<br />
+        <strong>Developer:</strong> Raeed Alaofi
+      </p>
+      <p>
+        You can permanently delete your game account and all associated cloud data directly inside the app
+        or using the web deletion flow below.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Option 1: Delete Directly Inside the App (Recommended)</h2>
+      <ol>
+        <li>Open <strong>Fruits Merge: Farm Tycoon</strong> on your device.</li>
+        <li>Tap the <strong>Settings</strong> gear icon.</li>
+        <li>Tap <strong>Delete Account &amp; Data</strong> and confirm both prompts.</li>
+      </ol>
+      <p>
+        This immediately erases your Firebase Authentication user, cloud save backup, global leaderboard record,
+        and all historical daily event entries, then resets local device save data.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Option 2: Web Self-Service Cloud Deletion</h2>
+      <p>
+        If your account is linked or you have your Firebase UID and ID/Refresh Token (or sign-in credentials),
+        you can erase all cloud records below.
+      </p>
+
+      <div class="row">
+        <div>
+          <label for="playerUid">Player / Firebase UID</label>
+          <input id="playerUid" type="text" placeholder="e.g. a1b2c3d4e5f6g7h8..." maxlength="64" />
+        </div>
+        <div>
+          <label for="authMethod">Verification Method</label>
+          <select id="authMethod">
+            <option value="token">Firebase Refresh Token or ID Token</option>
+            <option value="email">Linked Email &amp; Password</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tokenFields">
+        <label for="authToken">Firebase Refresh Token or ID Token</label>
+        <input id="authToken" type="password" placeholder="Paste your token" />
+      </div>
+
+      <div id="emailFields" style="display: none;">
+        <div class="row">
+          <div>
+            <label for="loginEmail">Email Address</label>
+            <input id="loginEmail" type="email" placeholder="player@example.com" />
+          </div>
+          <div>
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" type="password" placeholder="Account password" />
+          </div>
+        </div>
+      </div>
+
+      <button id="deleteBtn" class="btn btn-danger" type="button">
+        Permanently Delete Account &amp; Cloud Data
+      </button>
+      <div id="deleteStatus" class="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Option 3: Manual Deletion Request (Uninstalled App)</h2>
+      <p>
+        If you uninstalled the app and do not have your session token, submit a deletion request to our support team
+        with your Player ID (if known) or Google Play Games display name.
+      </p>
+      <label for="supportEmail">Your Contact Email</label>
+      <input id="supportEmail" type="email" placeholder="you@example.com" />
+      <label for="supportPlayerId">Player ID or Grower Display Name (Optional)</label>
+      <input id="supportPlayerId" type="text" placeholder="Grower_XXXX or UID" />
+      <label for="supportNotes">Additional Details</label>
+      <textarea id="supportNotes" rows="3" placeholder="Approximate install date or device model (optional)"></textarea>
+      <button id="supportBtn" class="btn btn-primary" type="button">Prepare Support Deletion Email</button>
+      <div id="supportStatus" class="status"></div>
+    </div>
+
+    <div class="card">
+      <h2>Data Deleted &amp; Retention Policy</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Data Category</th>
+            <th>Firestore / Service Path</th>
+            <th>Action &amp; Retention</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Firebase Auth Identity</td>
+            <td><code>identitytoolkit accounts:delete</code></td>
+            <td>Deleted immediately (0-day retention)</td>
+          </tr>
+          <tr>
+            <td>Cloud Save Backup</td>
+            <td><code>fruits_cloud_saves/{uid}</code></td>
+            <td>Deleted immediately (0-day retention)</td>
+          </tr>
+          <tr>
+            <td>Global Leaderboard Entry</td>
+            <td><code>fruits_leaderboard/{uid}</code></td>
+            <td>Deleted immediately (0-day retention)</td>
+          </tr>
+          <tr>
+            <td>Historical Daily Event Entries</td>
+            <td><code>fruits_daily_events/{date}/entries/{uid}</code></td>
+            <td>All participated dates + today/yesterday UTC deleted immediately</td>
+          </tr>
+          <tr>
+            <td>Purchase History &amp; Receipts</td>
+            <td>Google Play Store</td>
+            <td>Managed by Google Play per statutory tax/billing obligations</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Bind real Firebase Web API Key and Project ID when publishing this template.
+    const FIREBASE_CONFIG = {
+      projectId: "fruits-merge-farm-tycoon",
+      apiKey: "AIzaSyD6rjGfCodeaf5M2XAp_3CJePwrWw3Z4Jk",
+      supportEmail: "raeedalaofi@gmail.com"
+    };
+
+    const authMethodEl = document.getElementById("authMethod");
+    const tokenFieldsEl = document.getElementById("tokenFields");
+    const emailFieldsEl = document.getElementById("emailFields");
+    const deleteBtn = document.getElementById("deleteBtn");
+    const deleteStatus = document.getElementById("deleteStatus");
+    const supportBtn = document.getElementById("supportBtn");
+    const supportStatus = document.getElementById("supportStatus");
+
+    authMethodEl.addEventListener("change", () => {
+      const useEmail = authMethodEl.value === "email";
+      tokenFieldsEl.style.display = useEmail ? "none" : "block";
+      emailFieldsEl.style.display = useEmail ? "block" : "none";
+    });
+
+    function showStatus(el, msg) {
+      el.style.display = "block";
+      el.textContent = msg;
+    }
+
+    function isConfigReady() {
+      return FIREBASE_CONFIG.projectId &&
+        !FIREBASE_CONFIG.projectId.startsWith("REPLACE_WITH") &&
+        FIREBASE_CONFIG.apiKey &&
+        !FIREBASE_CONFIG.apiKey.startsWith("REPLACE_WITH");
+    }
+
+    async function resolveSession() {
+      const apiKey = encodeURIComponent(FIREBASE_CONFIG.apiKey);
+      if (authMethodEl.value === "email") {
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        if (!email || !password) throw new Error("Please enter both email and password.");
+        const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${apiKey}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password, returnSecureToken: true })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || "Email sign-in failed.");
+        return { uid: data.localId, idToken: data.idToken };
+      }
+
+      const rawToken = document.getElementById("authToken").value.trim();
+      const manualUid = document.getElementById("playerUid").value.trim();
+      if (!rawToken) throw new Error("Please enter an ID token or refresh token.");
+
+      // If token looks like a JWT (3 dot-separated segments), use it directly as idToken.
+      if (rawToken.split(".").length === 3) {
+        if (!manualUid) throw new Error("Please enter your Player / Firebase UID.");
+        return { uid: manualUid, idToken: rawToken };
+      }
+
+      // Otherwise exchange as refresh token.
+      const res = await fetch(`https://securetoken.googleapis.com/v1/token?key=${apiKey}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: `grant_type=refresh_token&refresh_token=${encodeURIComponent(rawToken)}`
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || "Refresh token exchange failed.");
+      return { uid: manualUid || data.user_id, idToken: data.id_token };
+    }
+
+    function formatUtcDate(dateObj) {
+      return dateObj.toISOString().slice(0, 10);
+    }
+
+    async function deleteFirestoreDoc(url, idToken) {
+      const res = await fetch(url, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${idToken}` }
+      });
+      if (res.status === 404 || (res.status >= 200 && res.status < 300)) {
+        return;
+      }
+      throw new Error(`Failed deleting ${url} (HTTP ${res.status})`);
+    }
+
+    deleteBtn.addEventListener("click", async () => {
+      if (!isConfigReady()) {
+        showStatus(
+          deleteStatus,
+          "Template notice: Bind FIREBASE_CONFIG.projectId and FIREBASE_CONFIG.apiKey before hosting this page."
+        );
+        return;
+      }
+
+      deleteBtn.disabled = true;
+      showStatus(deleteStatus, "Authenticating and gathering cloud records...");
+      try {
+        const { uid, idToken } = await resolveSession();
+        if (!/^[a-zA-Z0-9_-]{8,64}$/.test(uid)) {
+          throw new Error("Invalid Player UID format.");
+        }
+
+        const apiKey = encodeURIComponent(FIREBASE_CONFIG.apiKey);
+        const fsBase = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(FIREBASE_CONFIG.projectId)}/databases/(default)/documents`;
+        const cloudSaveUrl = `${fsBase}/fruits_cloud_saves/${encodeURIComponent(uid)}?key=${apiKey}`;
+
+        const datesToDelete = new Set();
+        const now = new Date();
+        datesToDelete.add(formatUtcDate(now));
+        datesToDelete.add(formatUtcDate(new Date(now.getTime() - 86400000)));
+
+        const saveRes = await fetch(cloudSaveUrl, {
+          headers: { Authorization: `Bearer ${idToken}` }
+        });
+        if (saveRes.ok) {
+          const saveDoc = await saveRes.json();
+          const saveJsonStr = saveDoc?.fields?.saveJson?.stringValue;
+          if (saveJsonStr) {
+            try {
+              const parsed = JSON.parse(saveJsonStr);
+              if (Array.isArray(parsed.dailyEventDates)) {
+                parsed.dailyEventDates.forEach((d) => {
+                  if (/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(d)) datesToDelete.add(d);
+                });
+              }
+            } catch (_) {}
+          }
+        }
+
+        showStatus(deleteStatus, `Deleting ${datesToDelete.size} daily event entries, leaderboard, and cloud save...`);
+        for (const eventDate of datesToDelete) {
+          const evUrl = `${fsBase}/fruits_daily_events/${encodeURIComponent(eventDate)}/entries/${encodeURIComponent(uid)}?key=${apiKey}`;
+          await deleteFirestoreDoc(evUrl, idToken);
+        }
+
+        await deleteFirestoreDoc(`${fsBase}/fruits_leaderboard/${encodeURIComponent(uid)}?key=${apiKey}`, idToken);
+        await deleteFirestoreDoc(cloudSaveUrl, idToken);
+
+        showStatus(deleteStatus, "Deleting Firebase Authentication account...");
+        const delAuthRes = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:delete?key=${apiKey}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ idToken })
+        });
+        if (!delAuthRes.ok) {
+          const errBody = await delAuthRes.json().catch(() => ({}));
+          if (!String(errBody?.error?.message || "").includes("USER_NOT_FOUND")) {
+            throw new Error(errBody?.error?.message || `Auth delete failed (HTTP ${delAuthRes.status})`);
+          }
+        }
+
+        showStatus(deleteStatus, "Success: Your account and all cloud data have been permanently deleted.");
+      } catch (err) {
+        showStatus(deleteStatus, `Deletion could not be completed: ${err.message}`);
+      } finally {
+        deleteBtn.disabled = false;
+      }
+    });
+
+    supportBtn.addEventListener("click", () => {
+      const email = document.getElementById("supportEmail").value.trim();
+      const playerId = document.getElementById("supportPlayerId").value.trim() || "(Not provided)";
+      const notes = document.getElementById("supportNotes").value.trim() || "(None)";
+      if (!email) {
+        showStatus(supportStatus, "Please enter your contact email address.");
+        return;
+      }
+      const subject = encodeURIComponent("Data Deletion Request — Fruits Merge: Farm Tycoon");
+      const body = encodeURIComponent(
+        `App: Fruits Merge: Farm Tycoon (com.RaeedAlaofi.Fruitsmergetycoon)\n` +
+        `Contact Email: ${email}\n` +
+        `Player ID / Display Name: ${playerId}\n` +
+        `Notes: ${notes}\n\n` +
+        `Please permanently delete my Firebase Auth account, cloud save, leaderboard entry, and daily event entries.`
+      );
+      window.location.href = `mailto:${FIREBASE_CONFIG.supportEmail}?subject=${subject}&body=${body}`;
+      showStatus(
+        supportStatus,
+        `Deletion request prepared for ${FIREBASE_CONFIG.supportEmail}. If your mail client did not open, send the details above manually.`
+      );
+    });
+  </script>
+</body>
+</html>
