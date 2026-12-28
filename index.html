@@ -3,30 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Valley Sun Games – Army Merge: Idle Base Tycoon</title>
-  <meta name="description" content="Valley Sun Games – Indie mobile game studio. Play Army Merge: Idle Base Tycoon on Google Play. Merge tanks and jets, build a 3D military base, and earn idle income offline." />
-  <meta property="og:title" content="Valley Sun Games – Army Merge: Idle Base Tycoon" />
-  <meta property="og:description" content="Indie mobile game studio behind Army Merge: Idle Base Tycoon, PurrMed: Cat Hospital Tycoon, Space Rocket Agency Simulator, and Fruits Merge: Farm Tycoon on Google Play." />
+  <title>N-geN Studio — Mobile Game Studio | Idle, Merge &amp; Simulation Games</title>
+  <meta name="description" content="N-geN Studio is an independent mobile game studio crafting engaging idle, merge, and simulation worlds on Google Play." />
+  <meta property="og:title" content="N-geN Studio — Crafted Worlds. Built to Play." />
+  <meta property="og:description" content="Explore N-geN Studio's growing lineup of idle, merge, and simulation games on Google Play: Idle Merge Military Tycoon, Space Rocket Agency Simulator, Farm Tycoon : Fruits Merge, Cat Idle Vet Tycoon, and Cow Farm Manager." />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://raeedalaofi.github.io/" />
+  <meta property="og:image" content="https://raeedalaofi.github.io/assets/ngen-banner.jpg" />
+  <meta name="theme-color" content="#0B1120" />
   <meta name="google-site-verification" content="vaeFY0jSjei_s69mTwHe-QQtBOGiDzfUenk6Sv9b7LY" />
+  <link rel="icon" type="image/png" href="assets/ngen-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #060a12;
-      --surface: #0d1520;
-      --surface2: #111e30;
-      --border: #1a2a40;
-      --accent: #3b82f6;
-      --accent2: #f59e0b;
-      --accent-glow: rgba(59,130,246,0.15);
-      --gold-glow: rgba(245,158,11,0.15);
-      --text-primary: #eef2f8;
-      --text-secondary: #8a9bb8;
-      --text-muted: #3d5070;
+      --bg: #070c17;
+      --bg-elev: #0b1120;
+      --surface: #0f172a;
+      --surface-2: #142038;
+      --border: #1e2d48;
+      --border-bright: rgba(6, 182, 212, 0.35);
+      --crimson: #ef4444;
+      --crimson-dark: #dc2626;
+      --crimson-glow: rgba(239, 68, 68, 0.22);
+      --cyan: #06b6d4;
+      --cyan-light: #38bdf8;
+      --cyan-glow: rgba(6, 182, 212, 0.16);
+      --silver: #f8fafc;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
       --green: #22c55e;
       --radius: 16px;
       --radius-sm: 10px;
@@ -35,11 +44,12 @@
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text-primary);
       min-height: 100vh;
       overflow-x: hidden;
+      line-height: 1.6;
     }
 
     /* ─── NAV ─── */
@@ -51,19 +61,43 @@
       align-items: center;
       justify-content: space-between;
       padding: 0 2rem;
-      height: 64px;
-      background: rgba(6,10,18,0.85);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      height: 68px;
+      background: rgba(7, 12, 23, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
-    .nav-logo {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      letter-spacing: -0.02em;
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
     }
-    .nav-logo span { color: var(--accent); }
+    .nav-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.2);
+    }
+    .nav-wordmark {
+      font-family: 'Orbitron', 'Inter', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--silver);
+    }
+    .nav-wordmark .red-e {
+      color: var(--crimson);
+      text-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+    }
+    .nav-wordmark .studio-tag {
+      color: var(--cyan-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      margin-left: 0.35rem;
+    }
     .nav-links {
       display: flex;
       align-items: center;
@@ -71,384 +105,493 @@
       list-style: none;
     }
     .nav-links a {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 500;
       color: var(--text-secondary);
       text-decoration: none;
       transition: color .2s;
     }
-    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a:hover { color: var(--silver); }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff !important;
+      padding: 0.48rem 1rem;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+      transition: transform .2s, box-shadow .2s !important;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(239, 68, 68, 0.45);
+    }
+
+    /* ─── LAYOUT ─── */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
 
     /* ─── HERO ─── */
     .hero {
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 7rem 1.5rem 4rem;
+      padding: 6.75rem 1.5rem 4rem;
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(59,130,246,0.12) 0%, transparent 65%),
-        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(245,158,11,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(6, 182, 212, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 35% at 72% 45%, rgba(239, 68, 68, 0.1) 0%, transparent 65%),
         var(--bg);
     }
-
-    /* animated grid lines */
     .hero::before {
       content: '';
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-      animation: gridPan 30s linear infinite;
+        linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
       pointer-events: none;
     }
-    @keyframes gridPan { from { transform: translateY(0); } to { transform: translateY(60px); } }
-
-    .hero-content {
-      max-width: 720px;
-      text-align: center;
+    .hero-inner {
+      max-width: 1040px;
+      margin: 0 auto;
       position: relative;
       z-index: 1;
+      text-align: center;
     }
-
-    .studio-badge {
+    .banner-frame {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow:
+        0 30px 90px rgba(0, 0, 0, 0.72),
+        0 0 60px rgba(6, 182, 212, 0.12),
+        0 0 36px rgba(239, 68, 68, 0.1);
+      margin-bottom: 2.5rem;
+      position: relative;
+      background: #0B1120;
+    }
+    .banner-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .hero-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(245,158,11,0.1);
-      border: 1px solid rgba(245,158,11,0.25);
-      color: var(--accent2);
-      border-radius: 30px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      border-radius: 999px;
       padding: 0.35rem 1rem;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      margin-bottom: 1.5rem;
-      animation: fadeUp 0.8s ease both;
+      margin-bottom: 1.15rem;
     }
-    .studio-badge::before { content: '⚡'; }
-
+    .hero-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+    }
     .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-size: clamp(2rem, 5vw, 3.4rem);
       font-weight: 900;
-      line-height: 1.1;
       letter-spacing: -0.03em;
+      line-height: 1.12;
       margin-bottom: 1rem;
-      animation: fadeUp 0.8s 0.1s ease both;
+      color: var(--silver);
     }
-    .hero h1 .line2 {
-      background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 40%, #f59e0b 100%);
+    .hero h1 .accent-gradient {
+      background: linear-gradient(120deg, #f8fafc 0%, #38bdf8 55%, #ef4444 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
-
     .hero-sub {
-      font-size: clamp(1rem, 2.5vw, 1.15rem);
+      font-size: clamp(0.98rem, 2vw, 1.12rem);
       color: var(--text-secondary);
-      max-width: 480px;
-      margin: 0 auto 2.5rem;
-      line-height: 1.65;
-      animation: fadeUp 0.8s 0.2s ease both;
+      max-width: 650px;
+      margin: 0 auto 2rem;
     }
-
     .hero-cta {
       display: flex;
       justify-content: center;
-      gap: 1rem;
       flex-wrap: wrap;
-      animation: fadeUp 0.8s 0.3s ease both;
+      gap: 0.9rem;
     }
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      background: var(--accent);
+      gap: 0.6rem;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
       color: #fff;
       font-weight: 700;
-      font-size: 0.92rem;
-      padding: 0.8rem 1.75rem;
+      font-size: 0.94rem;
+      padding: 0.85rem 1.85rem;
       border-radius: var(--radius-sm);
       text-decoration: none;
+      box-shadow: 0 6px 26px rgba(239, 68, 68, 0.38);
       transition: transform .2s, box-shadow .2s;
-      box-shadow: 0 4px 24px rgba(59,130,246,0.4);
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(59,130,246,0.5); }
-
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 34px rgba(239, 68, 68, 0.52);
+    }
     .btn-secondary {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      background: transparent;
-      color: var(--text-primary);
+      gap: 0.6rem;
+      background: var(--surface);
+      color: var(--silver);
       font-weight: 600;
-      font-size: 0.92rem;
-      padding: 0.8rem 1.75rem;
+      font-size: 0.94rem;
+      padding: 0.85rem 1.85rem;
       border-radius: var(--radius-sm);
       text-decoration: none;
       border: 1px solid var(--border);
-      transition: background .2s, border-color .2s, transform .2s;
+      transition: border-color .2s, background .2s, transform .2s;
     }
-    .btn-secondary:hover { background: var(--surface); border-color: #2a3d58; transform: translateY(-2px); }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ─── PROMO IMAGE ─── */
-    .game-showcase {
-      padding: 2rem 1.5rem 5rem;
-      max-width: 960px;
-      margin: 0 auto;
-    }
-    .showcase-frame {
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 32px 80px rgba(0,0,0,0.6), 0 0 60px rgba(59,130,246,0.08);
-      position: relative;
-      animation: fadeUp 1s 0.4s ease both;
-    }
-    .showcase-frame img {
-      width: 100%;
-      display: block;
-      object-fit: cover;
-    }
-    .showcase-glow {
-      position: absolute;
-      inset: -1px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, rgba(59,130,246,0.15) 0%, transparent 50%, rgba(245,158,11,0.08) 100%);
-      pointer-events: none;
+    .btn-secondary:hover {
+      background: var(--surface-2);
+      border-color: var(--border-bright);
+      transform: translateY(-2px);
     }
 
-    /* ─── STATS BAR ─── */
-    .stats-bar {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 0;
-      max-width: 700px;
-      margin: 0 auto 5rem;
+    /* ─── STATS STRIP ─── */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
+      margin: 1rem auto 5rem;
     }
     .stat-item {
-      flex: 1;
-      min-width: 140px;
       text-align: center;
-      padding: 1.4rem 1rem;
+      padding: 1.5rem 1rem;
       border-right: 1px solid var(--border);
-      position: relative;
     }
     .stat-item:last-child { border-right: none; }
     .stat-num {
-      font-size: 1.6rem;
+      font-family: 'Orbitron', 'Inter', sans-serif;
+      font-size: 1.55rem;
       font-weight: 800;
-      color: var(--text-primary);
-      letter-spacing: -0.02em;
-      margin-bottom: 0.2rem;
+      color: var(--silver);
     }
-    .stat-num span { color: var(--accent); }
-    .stat-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; }
+    .stat-num .cyan { color: var(--cyan-light); }
+    .stat-num .red { color: var(--crimson); }
+    .stat-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+      font-weight: 600;
+    }
 
-    /* ─── FEATURES ─── */
+    /* ─── SECTION HEADER ─── */
     .section-header {
       text-align: center;
-      margin-bottom: 3rem;
+      margin-bottom: 2.75rem;
     }
     .section-tag {
       display: inline-block;
-      background: var(--accent-glow);
-      border: 1px solid rgba(59,130,246,0.2);
-      color: var(--accent);
-      border-radius: 20px;
-      padding: 0.25rem 0.85rem;
-      font-size: 0.75rem;
+      background: var(--cyan-glow);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      color: var(--cyan-light);
+      border-radius: 999px;
+      padding: 0.28rem 0.9rem;
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       margin-bottom: 0.75rem;
     }
     .section-header h2 {
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
       font-weight: 800;
       letter-spacing: -0.02em;
+      color: var(--silver);
     }
     .section-header p {
       color: var(--text-secondary);
-      margin-top: 0.6rem;
-      font-size: 0.95rem;
+      margin-top: 0.55rem;
+      font-size: 0.96rem;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .features-grid {
+    /* ─── GAMES GRID ─── */
+    .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 6rem;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.35rem;
+      margin-bottom: 5.5rem;
     }
-    .feature-card {
+    .game-card {
+      background: linear-gradient(160deg, var(--surface) 0%, #0b1325 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform .25s, border-color .25s, box-shadow .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .game-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--crimson));
+      opacity: 0.65;
+      transition: opacity .25s;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-bright);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), 0 0 28px rgba(6, 182, 212, 0.08);
+    }
+    .game-card:hover::before { opacity: 1; }
+    .game-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .game-genre {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan-light);
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      padding: 0.22rem 0.65rem;
+      border-radius: 6px;
+    }
+    .game-flagship {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+    }
+    .game-adfree {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+    }
+    .game-card h3 {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--silver);
+      margin-bottom: 0.55rem;
+      letter-spacing: -0.01em;
+    }
+    .game-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 1.35rem;
+    }
+    .game-pkg {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+      word-break: break-all;
+    }
+    .game-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+    }
+    .btn-play-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: #f8fafc;
+      color: #0b1120;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform .18s, background .18s;
+    }
+    .btn-play-sm:hover {
+      background: #fff;
+      transform: translateY(-1px);
+    }
+    .btn-ghost-sm {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 0.52rem 0.9rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: color .18s, border-color .18s;
+    }
+    .btn-ghost-sm:hover {
+      color: var(--cyan-light);
+      border-color: var(--border-bright);
+    }
+
+    /* ─── PILLARS ─── */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 5.5rem;
+    }
+    .pillar-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 1.5rem;
-      transition: border-color .25s, transform .25s;
+      padding: 1.45rem;
     }
-    .feature-card:hover {
-      border-color: rgba(59,130,246,0.35);
-      transform: translateY(-3px);
-    }
-    .feature-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 10px;
-      background: var(--accent-glow);
-      border: 1px solid rgba(59,130,246,0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
+    .pillar-bar {
+      width: 34px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--crimson), var(--cyan));
       margin-bottom: 1rem;
     }
-    .feature-card h3 {
-      font-size: 0.95rem;
+    .pillar-card h3 {
+      font-size: 0.98rem;
       font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 0.4rem;
+      color: var(--silver);
+      margin-bottom: 0.45rem;
     }
-    .feature-card p {
+    .pillar-card p {
       font-size: 0.85rem;
       color: var(--text-secondary);
       line-height: 1.6;
     }
 
-    /* ─── DOWNLOAD CTA ─── */
-    .download-section {
-      background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 3.5rem 2rem;
-      text-align: center;
-      margin-bottom: 5rem;
-      position: relative;
-      overflow: hidden;
-    }
-    .download-section::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(59,130,246,0.1) 0%, transparent 65%);
-      pointer-events: none;
-    }
-    .download-section h2 {
-      font-size: clamp(1.5rem, 3vw, 2rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.75rem;
-      position: relative;
-    }
-    .download-section p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      margin-bottom: 2rem;
-      max-width: 420px;
-      margin-left: auto;
-      margin-right: auto;
-      position: relative;
-    }
-    .gplay-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.75rem;
-      background: #fff;
-      color: #111;
-      font-weight: 700;
-      font-size: 0.95rem;
-      padding: 0.85rem 2rem;
-      border-radius: var(--radius-sm);
-      text-decoration: none;
-      transition: transform .2s, box-shadow .2s;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-      position: relative;
-    }
-    .gplay-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.4); }
-    .gplay-btn img { width: 22px; height: 22px; }
-
     /* ─── ABOUT ─── */
     .about-section {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
       align-items: center;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2.5rem;
       margin-bottom: 5rem;
     }
     .about-text h2 {
-      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
+      color: var(--silver);
     }
     .about-text p {
       color: var(--text-secondary);
-      font-size: 0.9rem;
-      line-height: 1.75;
-      margin-bottom: 0.75rem;
+      font-size: 0.92rem;
+      margin-bottom: 0.85rem;
     }
     .about-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.5rem;
+      gap: 0.65rem;
+      margin-top: 1.35rem;
     }
     .about-link {
       font-size: 0.82rem;
       font-weight: 600;
-      color: var(--accent);
+      color: var(--cyan-light);
       text-decoration: none;
-      border: 1px solid rgba(59,130,246,0.3);
-      border-radius: 6px;
-      padding: 0.4rem 0.85rem;
-      background: var(--accent-glow);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      border-radius: 8px;
+      padding: 0.45rem 0.9rem;
+      background: rgba(6, 182, 212, 0.08);
       transition: background .2s, border-color .2s;
     }
-    .about-link:hover { background: rgba(59,130,246,0.2); border-color: rgba(59,130,246,0.5); text-decoration: none; }
-
-    .about-visual {
-      background: var(--surface);
+    .about-link:hover {
+      background: rgba(6, 182, 212, 0.18);
+      border-color: rgba(6, 182, 212, 0.55);
+    }
+    .studio-card {
+      background: var(--bg-elev);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 2rem;
+      padding: 1.5rem;
+    }
+    .studio-card-head {
       display: flex;
-      flex-direction: column;
-      gap: 1rem;
+      align-items: center;
+      gap: 0.9rem;
+      padding-bottom: 1rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .studio-card-head img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .studio-card-head strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--silver);
+    }
+    .studio-card-head span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
     }
     .info-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.6rem 0;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.85rem;
+      padding: 0.58rem 0;
+      border-bottom: 1px solid rgba(30, 45, 72, 0.7);
+      font-size: 0.84rem;
+      gap: 0.75rem;
     }
     .info-row:last-child { border-bottom: none; }
     .info-row .key { color: var(--text-muted); }
-    .info-row .val { color: var(--text-primary); font-weight: 500; }
-    .badge-pill {
+    .info-row .val { color: var(--silver); font-weight: 500; text-align: right; }
+    .info-row a { color: var(--cyan-light); text-decoration: none; }
+    .info-row a:hover { text-decoration: underline; }
+    .badge-live {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-      background: rgba(34,197,94,0.1);
-      border: 1px solid rgba(34,197,94,0.25);
+      gap: 0.35rem;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
       color: var(--green);
-      border-radius: 20px;
-      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      padding: 0.18rem 0.65rem;
       font-size: 0.72rem;
       font-weight: 700;
     }
@@ -456,21 +599,26 @@
     /* ─── FOOTER ─── */
     footer {
       border-top: 1px solid var(--border);
-      padding: 2rem 1.5rem;
+      padding: 2.2rem 1.5rem;
+      background: #050911;
     }
     .footer-inner {
-      max-width: 960px;
+      max-width: 1080px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 1.1rem;
     }
-    .footer-left { font-size: 0.82rem; color: var(--text-muted); }
+    .footer-left {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
     .footer-left strong { color: var(--text-secondary); }
     .footer-right {
       display: flex;
+      flex-wrap: wrap;
       gap: 1.25rem;
     }
     .footer-right a {
@@ -479,209 +627,261 @@
       text-decoration: none;
       transition: color .2s;
     }
-    .footer-right a:hover { color: var(--accent); }
+    .footer-right a:hover { color: var(--cyan-light); }
 
-    /* ─── WRAPPER ─── */
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 700px) {
+    @media (max-width: 820px) {
       .nav-links { display: none; }
-      .about-section { grid-template-columns: 1fr; }
-      .stats-bar { flex-direction: column; }
-      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
-      .stat-item:last-child { border-bottom: none; }
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .stat-item:nth-child(1), .stat-item:nth-child(2) { border-bottom: 1px solid var(--border); }
+      .about-section { grid-template-columns: 1fr; padding: 1.75rem; }
     }
   </style>
 </head>
 <body>
 
-<!-- NAV -->
 <nav>
-  <div class="nav-logo">Valley<span>Sun</span> Games</div>
+  <a href="#home" class="nav-brand">
+    <img src="assets/ngen-icon.png" alt="N-geN Studio Logo" />
+    <span class="nav-wordmark">N-g<span class="red-e">e</span>N<span class="studio-tag">STUDIO</span></span>
+  </a>
   <ul class="nav-links">
-    <li><a href="#game">Game</a></li>
-    <li><a href="#features">Features</a></li>
+    <li><a href="#games">Games</a></li>
+    <li><a href="#craft">Studio</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="privacy.html">Privacy</a></li>
     <li><a href="delete-account.html">Data Deletion</a></li>
+    <li><a href="https://play.google.com/store/apps/dev?id=5102591623727647429" target="_blank" rel="noopener" class="nav-cta">Google Play</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
 <section class="hero" id="home">
-  <div class="hero-content">
-    <div class="studio-badge">Valley Sun Games</div>
-    <h1>
-      Merge Tanks &amp; Jets.<br>
-      <span class="line2">Build Your Base.</span>
-    </h1>
-    <p class="hero-sub">Build a 3D desert military outpost, merge 40+ armored vehicles, aircraft, and naval units, and grow your army offline in <strong>Army Merge: Idle Base Tycoon</strong>.</p>
+  <div class="hero-inner">
+    <div class="banner-frame">
+      <img src="assets/ngen-banner.jpg" alt="N-geN Studio — Mobile Game Studio" width="1600" height="900" />
+    </div>
+    <div class="hero-pill"><span class="dot"></span> Independent Mobile Game Studio</div>
+    <h1>Crafted Worlds. <span class="accent-gradient">Built to Play.</span></h1>
+    <p class="hero-sub">
+      <strong>N-geN Studio</strong> builds engaging idle, merge, and simulation games designed for smooth performance, meaningful progression, and rewarding play sessions on Android.
+    </p>
     <div class="hero-cta">
-      <a href="https://play.google.com/store/apps/details?id=com.RaeedAlaofi.Idlemilitarymergebasetycoon&pli=1"
-         target="_blank" rel="noopener" class="btn-primary" id="cta-play">
-        ▶ Play on Google Play
-      </a>
-      <a href="#features" class="btn-secondary" id="cta-features">
-        Explore Features
+      <a href="#games" class="btn-primary">Explore Our 5 Games</a>
+      <a href="https://play.google.com/store/apps/dev?id=5102591623727647429" target="_blank" rel="noopener" class="btn-secondary">
+        Google Play Developer Page
       </a>
     </div>
   </div>
 </section>
 
-<!-- GAME SHOWCASE -->
-<div class="container" id="game">
-  <div class="game-showcase" style="padding-left:0;padding-right:0">
-    <div class="showcase-frame">
-      <img src="war_inc_promo.png" alt="Army Merge: Idle Base Tycoon – Gameplay Screenshot" width="960" height="960" />
-      <div class="showcase-glow"></div>
-    </div>
-  </div>
-</div>
-
-<!-- STATS -->
 <div class="container">
-  <div class="stats-bar">
+  <div class="stats-strip">
     <div class="stat-item">
-      <div class="stat-num">40<span>+</span></div>
-      <div class="stat-label">Military Units</div>
+      <div class="stat-num">5<span class="red">+</span></div>
+      <div class="stat-label">Live Play Store Titles</div>
     </div>
     <div class="stat-item">
-      <div class="stat-num">60<span>FPS</span></div>
-      <div class="stat-label">Smooth 3D</div>
+      <div class="stat-num">60<span class="cyan">FPS</span></div>
+      <div class="stat-label">Smooth Gameplay</div>
     </div>
     <div class="stat-item">
-      <div class="stat-num">☁️</div>
-      <div class="stat-label">Cloud Save</div>
+      <div class="stat-num">3<span class="cyan">D</span></div>
+      <div class="stat-label">Tycoon &amp; Sim Worlds</div>
     </div>
     <div class="stat-item">
-      <div class="stat-num"><span>24</span>/7</div>
-      <div class="stat-label">Offline Income</div>
+      <div class="stat-num">24<span class="red">/</span>7</div>
+      <div class="stat-label">Offline &amp; Idle Progress</div>
     </div>
   </div>
 </div>
 
-<!-- FEATURES -->
-<div class="container" id="features">
+<section class="container" id="games">
   <div class="section-header">
-    <div class="section-tag">🎮 Gameplay</div>
-    <h2>Inside Army Merge: Idle Base Tycoon</h2>
-    <p>Satisfying merge progression and offline military base management</p>
+    <div class="section-tag">Portfolio</div>
+    <h2>Games by N-geN Studio</h2>
+    <p>From orbital launch agencies and military base tycoons to cozy vet clinics and farm empires — pick your next world on Google Play.</p>
   </div>
-  <div class="features-grid">
-    <div class="feature-card">
-      <div class="feature-icon">🏗️</div>
-      <h3>Expand Your 3D Outpost</h3>
-      <p>Upgrade supply zones, unlock high-tier vehicle pads, and turn a desert staging post into a thriving military base.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🚁</div>
-      <h3>40+ Military Vehicles</h3>
-      <p>Unlock and merge armored scout cars, main battle tanks, attack gunships, supersonic fighter jets, and naval carriers.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">💰</div>
-      <h3>Offline Idle Economy</h3>
-      <p>Your fleet keeps generating coins while you are away. Return anytime to collect offline earnings and upgrade faster.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🔬</div>
-      <h3>Merge &amp; Prestige Ranks</h3>
-      <p>Combine identical units into higher-tier hardware and ascend Command Prestige ranks for permanent income multipliers.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">☁️</div>
-      <h3>Cloud Save Backup</h3>
-      <p>Protect your base progression across devices with Google Play Games support and smooth 60 FPS performance.</p>
-    </div>
-    <div class="feature-card">
-      <div class="feature-icon">🏆</div>
-      <h3>Global Leaderboards</h3>
-      <p>Compare your total base income and command rank with commanders around the world.</p>
-    </div>
-  </div>
-</div>
 
-<!-- DOWNLOAD CTA -->
-<div class="container">
-  <div class="download-section" id="download">
-    <h2>Ready to Command? 🫡</h2>
-    <p>Download Army Merge: Idle Base Tycoon on Google Play and start merging your military fleet today.</p>
-    <a href="https://play.google.com/store/apps/details?id=com.RaeedAlaofi.Idlemilitarymergebasetycoon&pli=1"
-       target="_blank" rel="noopener" class="gplay-btn" id="cta-download">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M3.18 1.5 13.35 12 3.18 22.5c-.3-.15-.48-.45-.48-.84V2.34c0-.39.18-.69.48-.84ZM20.52 10.35l-2.67-1.53L14.88 12l2.97 2.97 2.67-1.53a1.5 1.5 0 0 0 0-3.09ZM4.5 2.79l10.24 5.94L12 11.47 4.5 2.79Zm0 18.42 7.5-8.68 2.74 2.74L4.5 21.21Z" fill="#34A853"/>
-      </svg>
-      Get it on Google Play
-    </a>
-  </div>
-</div>
+  <div class="games-grid">
+    <!-- 1. Idle Merge Military Tycoon -->
+    <article class="game-card">
+      <div>
+        <div class="game-top">
+          <span class="game-genre">Military Merge Tycoon</span>
+          <span class="game-flagship">Flagship</span>
+        </div>
+        <h3>Idle Merge Military Tycoon</h3>
+        <p>Build a 3D desert military outpost, merge 40+ tanks, gunships, fighter jets, and naval units, climb global leaderboards, and earn offline idle income.</p>
+        <div class="game-pkg">com.RaeedAlaofi.Idlemilitarymergebasetycoon</div>
+      </div>
+      <div class="game-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.RaeedAlaofi.Idlemilitarymergebasetycoon" target="_blank" rel="noopener" class="btn-play-sm">▶ Google Play</a>
+        <a href="privacy.html" class="btn-ghost-sm">Privacy</a>
+      </div>
+    </article>
 
-<!-- ABOUT -->
-<div class="container" id="about">
+    <!-- 2. Space Rocket Agency Simulator -->
+    <article class="game-card">
+      <div>
+        <div class="game-top">
+          <span class="game-genre">Aerospace Simulation</span>
+          <span class="game-flagship">New</span>
+        </div>
+        <h3>Space Rocket Agency Simulator</h3>
+        <p>Found your commercial orbital launch company, master precision multi-stage ascent physics across 26 custom 3D rockets, and fly LEO, SSO &amp; GTO contracts.</p>
+        <div class="game-pkg">com.raeedalaofi.spaceempire.karmanline</div>
+      </div>
+      <div class="game-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.raeedalaofi.spaceempire.karmanline" target="_blank" rel="noopener" class="btn-play-sm">▶ Google Play</a>
+        <a href="space-rocket-agency-legal/" class="btn-ghost-sm">Game Portal</a>
+        <a href="space-rocket-agency-legal/privacy-policy.html" class="btn-ghost-sm">Privacy</a>
+      </div>
+    </article>
+
+    <!-- 3. Farm Tycoon : Fruits Merge -->
+    <article class="game-card">
+      <div>
+        <div class="game-top">
+          <span class="game-genre">Farm &amp; Merge Tycoon</span>
+        </div>
+        <h3>Farm Tycoon : Fruits Merge</h3>
+        <p>Merge vibrant orchards and rare harvests, automate your agricultural empire, compete in daily events, and sync your farm seamlessly with cloud saves.</p>
+        <div class="game-pkg">com.RaeedAlaofi.Fruitsmergetycoon</div>
+      </div>
+      <div class="game-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.RaeedAlaofi.Fruitsmergetycoon" target="_blank" rel="noopener" class="btn-play-sm">▶ Google Play</a>
+        <a href="privacy.html" class="btn-ghost-sm">Privacy</a>
+      </div>
+    </article>
+
+    <!-- 4. Cat Idle Vet Tycoon -->
+    <article class="game-card">
+      <div>
+        <div class="game-top">
+          <span class="game-genre">Vet Clinic Tycoon</span>
+        </div>
+        <h3>Cat Idle Vet Tycoon</h3>
+        <p>Manage and expand a bustling feline veterinary hospital (PurrMed), hire skilled vet staff, unlock treatment rooms, and heal adorable cats around the clock.</p>
+        <div class="game-pkg">com.RaeedAlaofi.CatHospital</div>
+      </div>
+      <div class="game-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.RaeedAlaofi.CatHospital" target="_blank" rel="noopener" class="btn-play-sm">▶ Google Play</a>
+        <a href="privacy.html" class="btn-ghost-sm">Privacy</a>
+      </div>
+    </article>
+
+    <!-- 5. Cow Farm Manager: Dairy Tycoon -->
+    <article class="game-card">
+      <div>
+        <div class="game-top">
+          <span class="game-genre">Dairy Farm Simulator</span>
+          <span class="game-adfree">Zero Ads • Offline</span>
+        </div>
+        <h3>Cow Farm Manager: Dairy Tycoon</h3>
+        <p>Grow a thriving dairy ranch across six districts with pure offline play, zero ads, zero tracking SDKs, and an optional one-time Full Empire unlock.</p>
+        <div class="game-pkg">com.raeedalaofi.cowfarm</div>
+      </div>
+      <div class="game-actions">
+        <a href="https://play.google.com/store/apps/details?id=com.raeedalaofi.cowfarm" target="_blank" rel="noopener" class="btn-play-sm">▶ Google Play</a>
+        <a href="cow-farm-privacy.html" class="btn-ghost-sm">Privacy</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="container" id="craft">
+  <div class="section-header">
+    <div class="section-tag">Philosophy</div>
+    <h2>Our Studio Standards</h2>
+    <p>Every N-geN Studio title is built with player trust, performance, and long-term polish at the core.</p>
+  </div>
+
+  <div class="pillars-grid">
+    <div class="pillar-card">
+      <div class="pillar-bar"></div>
+      <h3>Tactile Progression</h3>
+      <p>Deep tycoon economies, crisp upgrade loops, and satisfying merge mechanics tuned for both quick breaks and long sessions.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-bar"></div>
+      <h3>Smooth Performance</h3>
+      <p>Optimized Unity pipelines targeting fluid frame rates and responsive controls across a wide range of Android devices.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-bar"></div>
+      <h3>Cloud &amp; Offline Ready</h3>
+      <p>Earn progress while offline and protect your saves across devices via Google Play Games and Cloud Firestore backups.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-bar"></div>
+      <h3>Transparent Privacy</h3>
+      <p>Clear GDPR/CCPA consent controls, easy self-service account deletion, and verified authorized seller listings.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container" id="about">
   <div class="about-section">
     <div class="about-text">
-      <h2>About Valley Sun Games</h2>
-      <p>We are an independent mobile game studio passionate about creating deep, rewarding strategy and idle experiences that players can enjoy anytime, anywhere.</p>
-      <p><strong>Army Merge: Idle Base Tycoon</strong> is our flagship simulation &amp; merge title on Google Play, alongside <em>PurrMed: Cat Hospital Tycoon</em>, <em>Space Rocket Agency Simulator</em>, and <em>Fruits Merge: Farm Tycoon</em>.</p>
+      <h2>About N-geN Studio</h2>
+      <p>
+        <strong>N-geN Studio</strong> is an independent mobile game studio dedicated to creating polished simulation, management, and idle-merge games for players worldwide on Google Play.
+      </p>
+      <p>
+        We continuously iterate on our live titles based on player feedback, expanding content, tuning game balance, and upholding transparent privacy and support standards.
+      </p>
       <div class="about-links">
-        <a href="https://play.google.com/store/apps/dev?id=5102591623727647429"
-           target="_blank" rel="noopener" class="about-link" id="link-developer">Developer Page</a>
-        <a href="https://play.google.com/store/apps/details?id=com.RaeedAlaofi.Idlemilitarymergebasetycoon&pli=1"
-           target="_blank" rel="noopener" class="about-link" id="link-game">Our Game</a>
-        <a href="privacy.html" class="about-link" id="link-privacy">Privacy Policy</a>
-        <a href="delete-account.html" class="about-link" id="link-deletion">Account &amp; Data Deletion</a>
-        <a href="mailto:raeedalaofi@gmail.com" class="about-link" id="link-contact">Contact Us</a>
+        <a href="https://play.google.com/store/apps/dev?id=5102591623727647429" target="_blank" rel="noopener" class="about-link">Google Play Page</a>
+        <a href="privacy.html" class="about-link">Privacy Policy</a>
+        <a href="delete-account.html" class="about-link">Account &amp; Data Deletion</a>
+        <a href="mailto:raeedalaofi@gmail.com" class="about-link">Contact Support</a>
       </div>
     </div>
-    <div class="about-visual">
-      <div class="info-row">
-        <span class="key">Studio</span>
-        <span class="val">Valley Sun Games</span>
-      </div>
-      <div class="info-row">
-        <span class="key">Flagship Game</span>
-        <span class="val">Army Merge: Idle Base Tycoon</span>
+
+    <div class="studio-card">
+      <div class="studio-card-head">
+        <img src="assets/ngen-icon.png" alt="N-geN Studio Emblem" />
+        <div>
+          <strong>N-geN Studio</strong>
+          <span>Independent Mobile Game Studio</span>
+        </div>
       </div>
       <div class="info-row">
         <span class="key">Platform</span>
         <span class="val">Android (Google Play)</span>
       </div>
       <div class="info-row">
-        <span class="key">Genre</span>
-        <span class="val">Simulation / Idle Merge Tycoon</span>
+        <span class="key">Published Titles</span>
+        <span class="val">5 Live Games</span>
       </div>
       <div class="info-row">
-        <span class="key">Price</span>
-        <span class="val">Free to Play</span>
+        <span class="key">Developer ID</span>
+        <span class="val">5102591623727647429</span>
       </div>
       <div class="info-row">
         <span class="key">Status</span>
-        <span class="val"><span class="badge-pill">● Live Now</span></span>
+        <span class="val"><span class="badge-live">● Active Studio</span></span>
       </div>
       <div class="info-row">
-        <span class="key">Contact</span>
-        <span class="val"><a href="mailto:raeedalaofi@gmail.com" style="font-size:0.82rem">raeedalaofi@gmail.com</a></span>
+        <span class="key">Support Email</span>
+        <span class="val"><a href="mailto:raeedalaofi@gmail.com">raeedalaofi@gmail.com</a></span>
       </div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- FOOTER -->
 <footer>
   <div class="footer-inner">
     <div class="footer-left">
-      &copy; 2026 <strong>Valley Sun Games</strong>. All rights reserved.
+      &copy; 2026 <strong>N-geN Studio</strong>. All rights reserved.
     </div>
     <div class="footer-right">
       <a href="privacy.html">Privacy Policy</a>
+      <a href="cow-farm-privacy.html">Cow Farm Privacy</a>
+      <a href="space-rocket-agency-legal/privacy-policy.html">Space Rocket Privacy</a>
       <a href="delete-account.html">Account Deletion</a>
+      <a href="app-ads.txt">app-ads.txt</a>
       <a href="mailto:raeedalaofi@gmail.com">Contact</a>
-      <a href="https://play.google.com/store/apps/dev?id=5102591623727647429" target="_blank" rel="noopener">Google Play</a>
     </div>
   </div>
 </footer>

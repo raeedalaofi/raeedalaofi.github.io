@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy – Valley Sun Games (Army Merge: Idle Base Tycoon &amp; Studio Titles)</title>
-  <meta name="description" content="Privacy Policy for Army Merge: Idle Base Tycoon, Fruits Merge: Farm Tycoon, PurrMed: Cat Hospital Tycoon, Space Rocket Agency Simulator, and Valley Sun Games mobile titles." />
+  <title>Privacy Policy – N-geN Studio</title>
+  <meta name="description" content="Privacy Policy for N-geN Studio mobile games on Google Play, including Idle Merge Military Tycoon, Farm Tycoon : Fruits Merge, Cat Idle Vet Tycoon, and Space Rocket Agency Simulator." />
+  <link rel="icon" type="image/png" href="assets/ngen-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -12,14 +13,15 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #0b0f1a;
-      --surface: #131929;
-      --border: #1e2d45;
-      --accent: #3b82f6;
-      --accent-glow: rgba(59,130,246,0.15);
-      --text-primary: #e8edf5;
-      --text-secondary: #8a9bb8;
-      --text-muted: #4a5a78;
+      --bg: #070c17;
+      --surface: #0f172a;
+      --border: #1e2d48;
+      --accent: #06b6d4;
+      --crimson: #ef4444;
+      --accent-glow: rgba(6, 182, 212, 0.14);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
       --green: #22c55e;
       --radius: 12px;
     }
@@ -32,34 +34,32 @@
       min-height: 100vh;
     }
 
-    /* ── Header ── */
     header {
-      background: linear-gradient(135deg, #0d1b2e 0%, #0b1622 100%);
+      background: linear-gradient(135deg, #0b1120 0%, #091324 100%);
       border-bottom: 1px solid var(--border);
       padding: 0 1.5rem;
     }
     .header-inner {
       max-width: 860px;
       margin: 0 auto;
-      padding: 1.25rem 0;
+      padding: 1.15rem 0;
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.9rem;
     }
     .header-inner a {
       color: var(--accent);
       text-decoration: none;
-      font-size: 0.85rem;
-      opacity: 0.8;
+      font-size: 0.86rem;
+      font-weight: 600;
       transition: opacity .2s;
     }
-    .header-inner a:hover { opacity: 1; }
+    .header-inner a:hover { opacity: 0.85; }
     .header-inner span { color: var(--text-muted); font-size: 0.85rem; }
 
-    /* ── Hero ── */
     .hero {
-      background: linear-gradient(135deg, #0d1b2e 0%, #111827 60%, #0b1622 100%);
-      padding: 3.5rem 1.5rem 3rem;
+      background: linear-gradient(135deg, #0b1120 0%, #101b30 60%, #081120 100%);
+      padding: 3.25rem 1.5rem 2.75rem;
       text-align: center;
       border-bottom: 1px solid var(--border);
       position: relative;
@@ -69,51 +69,49 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(59,130,246,0.08) 0%, transparent 70%);
+      background: radial-gradient(ellipse 60% 45% at 50% 0%, rgba(239, 68, 68, 0.1) 0%, transparent 70%);
       pointer-events: none;
     }
     .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      background: var(--accent-glow);
-      border: 1px solid rgba(59,130,246,0.3);
-      color: var(--accent);
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      color: #fca5a5;
       border-radius: 20px;
       padding: 0.3rem 0.9rem;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.1rem;
     }
     .hero h1 {
       font-size: clamp(1.6rem, 4vw, 2.4rem);
       font-weight: 700;
       color: var(--text-primary);
       line-height: 1.25;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
     .hero p {
       color: var(--text-secondary);
       font-size: 0.95rem;
-      max-width: 620px;
+      max-width: 650px;
       margin: 0 auto;
     }
 
-    /* ── Main Layout ── */
     main {
       max-width: 860px;
       margin: 0 auto;
       padding: 3rem 1.5rem 5rem;
     }
 
-    /* ── Info Cards Row ── */
     .meta-cards {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 1rem;
-      margin-bottom: 3rem;
+      margin-bottom: 2.75rem;
     }
     .meta-card {
       background: var(--surface);
@@ -135,10 +133,9 @@
       font-weight: 500;
     }
 
-    /* ── Section ── */
-    section { margin-bottom: 2.75rem; }
+    section { margin-bottom: 2.65rem; }
     section h2 {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 1rem;
@@ -153,7 +150,7 @@
       height: 26px;
       border-radius: 6px;
       background: var(--accent-glow);
-      border: 1px solid rgba(59,130,246,0.3);
+      border: 1px solid rgba(6, 182, 212, 0.35);
       color: var(--accent);
       font-size: 0.75rem;
       font-weight: 700;
@@ -173,12 +170,18 @@
       margin-bottom: 0.9rem;
     }
     li { margin-bottom: 0.45rem; }
+    code {
+      background: rgba(6, 182, 212, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #7dd3fc;
+      font-size: 0.85em;
+    }
 
-    /* ── Callout Box ── */
     .callout {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
+      border-left: 3px solid var(--crimson);
       border-radius: 0 var(--radius) var(--radius) 0;
       padding: 1rem 1.25rem;
       margin: 1.2rem 0;
@@ -186,14 +189,12 @@
     .callout.green { border-left-color: var(--green); }
     .callout p { margin: 0; }
 
-    /* ── Link ── */
-    a { color: var(--accent); text-decoration: none; transition: opacity .2s; }
-    a:hover { opacity: 0.8; text-decoration: underline; }
+    a { color: #38bdf8; text-decoration: none; transition: opacity .2s; }
+    a:hover { opacity: 0.85; text-decoration: underline; }
 
-    /* ── Contact Card ── */
     .contact-card {
-      background: linear-gradient(135deg, #131929, #0f1e30);
-      border: 1px solid rgba(59,130,246,0.25);
+      background: linear-gradient(135deg, #0f172a, #142038);
+      border: 1px solid rgba(239, 68, 68, 0.28);
       border-radius: var(--radius);
       padding: 1.75rem;
       text-align: center;
@@ -209,18 +210,17 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--crimson), #dc2626);
       color: #fff;
-      padding: 0.6rem 1.4rem;
+      padding: 0.65rem 1.45rem;
       border-radius: 8px;
       font-weight: 600;
       font-size: 0.88rem;
       transition: opacity .2s, transform .2s;
       text-decoration: none;
     }
-    .contact-card .email-btn:hover { opacity: 0.9; transform: translateY(-1px); text-decoration: none; }
+    .contact-card .email-btn:hover { opacity: 0.92; transform: translateY(-1px); text-decoration: none; }
 
-    /* ── Footer ── */
     footer {
       border-top: 1px solid var(--border);
       padding: 1.5rem;
@@ -239,16 +239,16 @@
 
 <header>
   <div class="header-inner">
-    <a href="index.html">← Valley Sun Games</a>
+    <a href="index.html">← N-geN Studio</a>
     <span>/</span>
     <span>Privacy Policy</span>
   </div>
 </header>
 
 <div class="hero">
-  <div class="hero-badge">📄 Legal Document</div>
+  <div class="hero-badge">Legal Document</div>
   <h1>Privacy Policy</h1>
-  <p>Army Merge: Idle Base Tycoon, Fruits Merge: Farm Tycoon &amp; Valley Sun Games Mobile Titles</p>
+  <p>Idle Merge Military Tycoon, Farm Tycoon : Fruits Merge, Cat Idle Vet Tycoon &amp; N-geN Studio Mobile Titles</p>
 </div>
 
 <main>
@@ -256,15 +256,15 @@
   <div class="meta-cards">
     <div class="meta-card">
       <div class="label">Apps Covered</div>
-      <div class="value">Army Merge, Fruits Merge, PurrMed &amp; Space Rocket Agency Simulator</div>
+      <div class="value">Idle Merge Military Tycoon, Farm Tycoon : Fruits Merge, Cat Idle Vet Tycoon &amp; Space Rocket Agency Simulator</div>
     </div>
     <div class="meta-card">
-      <div class="label">Developer</div>
-      <div class="value">Valley Sun Games</div>
+      <div class="label">Developer / Studio</div>
+      <div class="value">N-geN Studio</div>
     </div>
     <div class="meta-card">
       <div class="label">Last Updated</div>
-      <div class="value">December 9, 2026</div>
+      <div class="value">December 29, 2026</div>
     </div>
     <div class="meta-card">
       <div class="label">Contact</div>
@@ -273,10 +273,9 @@
   </div>
 
   <div class="callout">
-    <p>This Privacy Policy explains how <strong>Valley Sun Games</strong> ("we", "us", or "our") collects, uses, and protects your information when you use <strong>Army Merge: Idle Base Tycoon</strong> (package ID <code>com.RaeedAlaofi.Idlemilitarymergebasetycoon</code>), <strong>Fruits Merge: Farm Tycoon</strong> (package ID <code>com.RaeedAlaofi.Fruitsmergetycoon</code>), <strong>PurrMed: Cat Hospital Tycoon</strong> (package ID <code>com.RaeedAlaofi.CatHospital</code>), and <strong>Space Rocket Agency Simulator</strong> (package ID <code>com.raeedalaofi.spaceempire.karmanline</code>) (each, the "Game"). By playing the Game, you agree to the practices described below.</p>
+    <p>This Privacy Policy explains how <strong>N-geN Studio</strong> ("we", "us", or "our") collects, uses, and protects your information when you play <strong>Idle Merge Military Tycoon</strong> (package ID <code>com.RaeedAlaofi.Idlemilitarymergebasetycoon</code>), <strong>Farm Tycoon : Fruits Merge</strong> (package ID <code>com.RaeedAlaofi.Fruitsmergetycoon</code>), <strong>Cat Idle Vet Tycoon</strong> (also labeled <em>PurrMed</em> on device; package ID <code>com.RaeedAlaofi.CatHospital</code>), and <strong>Space Rocket Agency Simulator</strong> (package ID <code>com.raeedalaofi.spaceempire.karmanline</code>; see also its <a href="space-rocket-agency-legal/privacy-policy.html">dedicated privacy policy</a>) (each, the "Game"). For <strong>Cow Farm Manager: Dairy Tycoon</strong> (<code>com.raeedalaofi.cowfarm</code>), see its <a href="cow-farm-privacy.html">dedicated offline privacy policy</a>. By playing the Game, you agree to the practices described below.</p>
   </div>
 
-  <!-- 1 -->
   <section>
     <h2><span class="num">1</span> Information We Collect</h2>
     <p>We may collect the following categories of information when you play the Game:</p>
@@ -290,7 +289,6 @@
     <p>We do <strong>not</strong> knowingly collect real names, email addresses, or other directly identifiable personal information from players unless voluntarily provided (e.g., support requests).</p>
   </section>
 
-  <!-- 2 -->
   <section>
     <h2><span class="num">2</span> How We Use Your Information</h2>
     <p>We use the collected information for the following purposes:</p>
@@ -303,7 +301,6 @@
     </ul>
   </section>
 
-  <!-- 3 -->
   <section>
     <h2><span class="num">3</span> Third-Party Services</h2>
     <p>The Game integrates the following third-party services, each operating under their own privacy policies:</p>
@@ -316,7 +313,6 @@
     <p>We recommend reviewing the privacy policies of these third parties, as we do not control their independent data practices.</p>
   </section>
 
-  <!-- 4 -->
   <section>
     <h2><span class="num">4</span> Advertising, Ad ID &amp; European Union Consent (Google UMP / IAB TCF v2.2)</h2>
     <p>We use Google AdMob (with Unity Ads bidding mediation) to display Banner, Interstitial, and Rewarded Video advertisements in the Game. Advertising partners may use your device's Advertising ID (a resettable identifier) to deliver and measure ads.</p>
@@ -327,26 +323,22 @@
     <p>Even if you opt out of personalized advertising, you may still see contextual (non-personalized) ads. Ad revenue helps us keep the Game free to play.</p>
   </section>
 
-  <!-- 5 -->
   <section>
     <h2><span class="num">5</span> Children's Privacy (COPPA &amp; EU Age Requirements)</h2>
-    <p>The Game is not directed to children under the age of 13 (or under the applicable age of digital consent, such as 16 in certain European Union member states). We do not knowingly collect personal information from children. If you are a parent or guardian and believe your child has provided us with personal information, please contact us at <a href="mailto:raeedalaofi@gmail.com">raeedalaofi@gmail.com</a> and we will promptly delete such information. In <strong>Fruits Merge: Farm Tycoon</strong>, a neutral age screen restricts users under 13 to child-directed non-personalized ad settings (<code>MaxAdContentRating = G</code>) and disables social leaderboards.</p>
-      <p><strong>Account &amp; Data Deletion:</strong> You can permanently delete your game account and all associated cloud save, leaderboard, and daily event records at any time from inside the Game (<em>Settings → Delete Account &amp; Data</em>) or online at <a href="https://raeedalaofi.github.io/delete-account.html">https://raeedalaofi.github.io/delete-account.html</a>.</p>
+    <p>The Game is not directed to children under the age of 13 (or under the applicable age of digital consent, such as 16 in certain European Union member states). We do not knowingly collect personal information from children. If you are a parent or guardian and believe your child has provided us with personal information, please contact us at <a href="mailto:raeedalaofi@gmail.com">raeedalaofi@gmail.com</a> and we will promptly delete such information. In <strong>Farm Tycoon : Fruits Merge</strong>, a neutral age screen restricts users under 13 to child-directed non-personalized ad settings (<code>MaxAdContentRating = G</code>) and disables social leaderboards.</p>
+    <p><strong>Account &amp; Data Deletion:</strong> You can permanently delete your game account and all associated cloud save, leaderboard, and daily event records at any time from inside the Game (<em>Settings → Delete Account &amp; Data</em>) or online at <a href="https://raeedalaofi.github.io/delete-account.html">https://raeedalaofi.github.io/delete-account.html</a>.</p>
   </section>
 
-  <!-- 6 -->
   <section>
     <h2><span class="num">6</span> Data Retention</h2>
     <p>We retain collected data only for as long as necessary to fulfil the purposes outlined in this Policy or as required by law. Leaderboard records, cloud save backups, and analytics data are retained for no longer than 24 months of inactivity. You may request deletion of your leaderboard entry or cloud save data at any time by contacting us.</p>
   </section>
 
-  <!-- 7 -->
   <section>
     <h2><span class="num">7</span> Data Security</h2>
     <p>We implement appropriate technical and organisational measures (including HTTPS/TLS encryption in transit and strict Cloud Firestore security rules) to protect your information against unauthorised access, alteration, disclosure, or destruction. However, no method of electronic transmission or storage is 100% secure, and we cannot guarantee absolute security.</p>
   </section>
 
-  <!-- 8 -->
   <section>
     <h2><span class="num">8</span> Your Rights (GDPR, UK GDPR &amp; Global Privacy Rights)</h2>
     <p>Depending on your jurisdiction (including the EEA, UK, Switzerland, and California), you have the following rights regarding your personal data:</p>
@@ -360,18 +352,16 @@
     <p>To exercise any of these rights, please contact us using the details in Section 10 below.</p>
   </section>
 
-  <!-- 9 -->
   <section>
     <h2><span class="num">9</span> Changes to This Policy</h2>
     <p>We may update this Privacy Policy from time to time to reflect changes in the Game, technology, or applicable law. When we make significant changes, we will update the "Last Updated" date at the top of this page. Continued use of the Game after any changes constitutes acceptance of the revised Policy. We encourage you to review this page periodically.</p>
   </section>
 
-  <!-- 10 -->
   <section>
     <h2><span class="num">10</span> Contact Us</h2>
     <p>If you have any questions, concerns, or requests regarding this Privacy Policy or your data, please reach out to us:</p>
     <div class="contact-card">
-      <h3>Valley Sun Games – Privacy Team</h3>
+      <h3>N-geN Studio – Privacy Team</h3>
       <p>We typically respond within 3–5 business days.</p>
       <a href="mailto:raeedalaofi@gmail.com" class="email-btn">
         ✉ raeedalaofi@gmail.com
@@ -382,7 +372,7 @@
 </main>
 
 <footer>
-  <p>&copy; 2026 Valley Sun Games · <a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="delete-account.html">Account Deletion</a></p>
+  <p>&copy; 2026 N-geN Studio · <a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="delete-account.html">Account Deletion</a></p>
 </footer>
 
 </body>
